@@ -9,13 +9,8 @@ ARG CISA_USER="cisa"
 ENV CISA_HOME="/home/${CISA_USER}"
 ENV VIRTUAL_ENV="${CISA_HOME}/.venv"
 
-# Versions of the Python packages installed directly
-# renovate: datasource=pypi depName=pip
-ENV PYTHON_PIP_VERSION=26.2.1
-# renovate: datasource=pypi depName=pipenv
-ENV PYTHON_PIPENV_VERSION=2026.8.0
-# renovate: datasource=pypi depName=setuptools
-ENV PYTHON_SETUPTOOLS_VERSION=84.0.0
+# Copy in the pip constraints file that controls the versions installed below
+COPY src/requirements-actually-constraints.txt /tmp/constraints.txt
 
 ###
 # Install the specified versions of pip and setuptools into the system
@@ -28,16 +23,20 @@ ENV PYTHON_SETUPTOOLS_VERSION=84.0.0
 # slightly longer install times.
 ###
 RUN python3 -m pip install --no-cache-dir --upgrade \
-        pip==${PYTHON_PIP_VERSION} \
-        setuptools==${PYTHON_SETUPTOOLS_VERSION} \
+        --constraint /tmp/constraints.txt \
+        pip \
+        setuptools \
     && python3 -m pip install --no-cache-dir --upgrade \
-        pipenv==${PYTHON_PIPENV_VERSION} \
+        --constraint /tmp/constraints.txt \
+        pipenv \
     # Manually create the virtual environment
     && python3 -m venv ${VIRTUAL_ENV} \
     # Ensure the core Python packages are installed in the virtual environment
     && ${VIRTUAL_ENV}/bin/python3 -m pip install --no-cache-dir --upgrade \
-        pip==${PYTHON_PIP_VERSION} \
-        setuptools==${PYTHON_SETUPTOOLS_VERSION}
+        --constraint /tmp/constraints.txt \
+        pip \
+        setuptools \
+    && rm /tmp/constraints.txt
 
 ###
 # Install the Python dependencies into the virtual environment.
