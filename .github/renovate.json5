@@ -9,14 +9,6 @@
   customManagers: [
     {
       customType: "regex",
-      datasourceTemplate: "pypi",
-      managerFilePatterns: ["Dockerfile"],
-      matchStrings: [
-        "#\\s*renovate:\\s*datasource=pypi\\s+depName=(?<depName>\\S+)\\s*(ENV|ARG)?\\s*.+_VERSION=(?<currentValue>\\S+)",
-      ],
-    },
-    {
-      customType: "regex",
       datasourceTemplate: "deb",
       managerFilePatterns: ["Dockerfile"],
       matchStrings: [

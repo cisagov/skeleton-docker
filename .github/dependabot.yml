@@ -69,6 +69,11 @@ updates:
     versioning-strategy: increase-if-necessary
 
   - directory: /src
+    # ignore:
+    #   # Managed by cisagov/skeleton-docker
+    #   - dependency-name: pip
+    #   - dependency-name: pipenv
+    #   - dependency-name: setuptools
     package-ecosystem: pip
     schedule:
       interval: weekly
