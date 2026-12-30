@@ -53,8 +53,8 @@
   extends: ["config:recommended"],
   labels: ["dependencies"],
   packageRules: [
-    // We do not want renovate to offer Docker image updates as these are already
-    // handled by dependabot.
+    // We do not want Renovate to offer Docker image updates as these are already
+    // handled by Dependabot.
     {
       enabled: false,
       matchDatasources: ["docker"],
