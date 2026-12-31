@@ -49,7 +49,27 @@
     },
   ],
   dependencyDashboard: true,
-  enabledManagers: ["custom.regex"],
+  enabledManagers: ["custom.regex", "dockerfile"],
   extends: ["config:recommended"],
   labels: ["dependencies"],
+  packageRules: [
+    // We do not want Renovate to offer Docker image updates as these are already
+    // handled by Dependabot.
+    {
+      enabled: false,
+      matchDatasources: ["docker"],
+      matchManagers: ["dockerfile"],
+    },
+    {
+      matchDatasources: ["apk"],
+      // The branch here must be kept in sync with the Alpine release
+      // used in the base images in the Dockerfile.
+      //
+      // Note also that the same package version is offered for all
+      // architectures.  In rare cases this is not the case.
+      registryUrls: [
+        "https://dl-cdn.alpinelinux.org/alpine?branch=v3.24&components=main,community&arch=x86_64",
+      ],
+    },
+  ],
 }
